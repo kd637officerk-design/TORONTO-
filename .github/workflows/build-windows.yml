@@ -1,0 +1,40 @@
+name: Build Windows App
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    name: Build Upgradeable Windows Installer & Portable
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies & build web bundle
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+
+      - name: Build Windows NSIS Setup & Portable EXE
+        shell: bash
+        run: |
+          npm install --no-save --legacy-peer-deps electron@35.1.5 electron-builder@26.0.12
+          BUILD_VER="1.1.${{ github.run_number }}"
+          npx electron-builder --win --config electron-builder.json --publish never -c.extraMetadata.version="$BUILD_VER"
+
+      - name: Upload Windows builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bills-Cave-Windows-Builds
+          path: |
+            dist-desktop/Bills-Cave-Windows-Setup.exe
+            dist-desktop/Bills-Cave-Windows-Portable.exe

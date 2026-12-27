@@ -1,0 +1,48 @@
+{
+  "appId": "com.billscave.player",
+  "productName": "Bill's Cave",
+  "copyright": "Bill's Cave",
+  "directories": {
+    "output": "dist-desktop",
+    "buildResources": "public"
+  },
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/main.cjs",
+    "electron/preload.cjs",
+    "public/favicon.ico",
+    "public/pwa-512x512.png"
+  ],
+  "asar": true,
+  "win": {
+    "icon": "public/favicon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "guid": "7e8f3b21-9c44-4a52-b831-0f9e8a2c4d10",
+    "oneClick": false,
+    "perMachine": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": false,
+    "deleteAppDataOnUninstall": false,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Bill's Cave",
+    "artifactName": "Bills-Cave-Windows-Setup.exe"
+  },
+  "portable": {
+    "artifactName": "Bills-Cave-Windows-Portable.exe"
+  }
+}
